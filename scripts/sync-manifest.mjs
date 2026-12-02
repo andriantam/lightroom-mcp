@@ -1,6 +1,7 @@
 // Writes manifest.json (the MCPB / Claude Desktop extension manifest) from package.json and the
 // tool list, so the bundle never drifts from the code. Run: npm run manifest
 import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { TOOLS } from '../src/tools.mjs';
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -63,7 +64,7 @@ export const manifest = {
   },
 };
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   writeFileSync(new URL('../manifest.json', import.meta.url), `${JSON.stringify(manifest, null, 2)}\n`);
   console.log(`manifest.json written (${manifest.tools.length} tools, version ${manifest.version})`);
 }

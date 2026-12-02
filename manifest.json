@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "lightroom-mcp",
   "display_name": "Adobe Lightroom",
-  "version": "0.1.0",
+  "version": "27.1.0",
   "description": "Search, preview and organise your Adobe Lightroom cloud library from Claude.",
   "long_description": "Search your Lightroom library by lens, camera, date, place and exposure settings, look at previews, see library statistics, and create albums. Runs on your computer with your own Adobe Developer Console keys. A metadata index is kept locally; photos are never stored. Anything created goes inside a top-level \"Automation\" folder, and nothing is ever deleted or edited.",
   "author": {

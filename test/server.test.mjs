@@ -202,3 +202,23 @@ test('CLI --help and --version', () => {
   assert.equal(version.status, 0);
   assert.equal(version.stdout.trim(), JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version);
 });
+
+test('CLI init creates a private .env once, and install-skill copies the skill', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'lightroom-mcp-cli-'));
+  try {
+    const env = { ...process.env, LIGHTROOM_MCP_HOME: join(dir, 'home') };
+    const first = spawnSync(process.execPath, [BIN, 'init'], { encoding: 'utf8', env, cwd: dir });
+    assert.equal(first.status, 0, first.stderr);
+    const envFile = join(dir, 'home', '.env');
+    assert.match(readFileSync(envFile, 'utf8'), /^ADOBE_CLIENT_ID=$/m);
+    if (process.platform !== 'win32') assert.equal(statSync(envFile).mode & 0o777, 0o600);
+    const second = spawnSync(process.execPath, [BIN, 'init'], { encoding: 'utf8', env, cwd: dir });
+    assert.match(second.stdout, /already exists/);
+
+    const skill = spawnSync(process.execPath, [BIN, 'install-skill', '--dir', join(dir, 'skills')], { encoding: 'utf8', env, cwd: dir });
+    assert.equal(skill.status, 0, skill.stderr);
+    assert.match(readFileSync(join(dir, 'skills', 'lightroom-search', 'SKILL.md'), 'utf8'), /^name: lightroom-search$/m);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

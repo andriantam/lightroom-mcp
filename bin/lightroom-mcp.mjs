@@ -9,26 +9,38 @@ process.on('warning', (w) => {
 });
 
 const { spawn } = await import('node:child_process');
-const { loadConfig, loadEnvFiles, MISSING_KEYS } = await import('../src/config.mjs');
+const { chmodSync, cpSync, existsSync, mkdirSync } = await import('node:fs');
+const { homedir } = await import('node:os');
+const { join, resolve } = await import('node:path');
+const { loadConfig, loadEnvFiles, MISSING_KEYS, PACKAGE_ROOT } = await import('../src/config.mjs');
 
 const HELP = `lightroom-mcp: let Claude search and organise your Adobe Lightroom library.
 
-Usage: lightroom-mcp [command] [--env-file <path>]
+Usage: lightroom-mcp [command] [options]
 
 Commands:
-  serve     Run the MCP server over stdio (default; this is what Claude starts)
-  login     Sign in to Adobe in your browser and save the tokens
-  status    Show settings, sign-in and index status
-  sync      Build or update the local library index until it is complete (--full re-walks everything)
-  logout    Delete the saved Adobe tokens
+  serve           Run the MCP server over stdio (default; this is what Claude starts)
+  init            Create a .env for your Adobe keys in the data folder
+  login           Sign in to Adobe in your browser and save the tokens (--no-browser: only print the link)
+  status          Show settings, sign-in and index status
+  sync            Build or update the local library index until it is complete (--full re-walks everything)
+  install-skill   Copy the lightroom-search skill to ~/.claude/skills (or to --dir <folder>)
+  logout          Delete the saved Adobe tokens
+
+Options:
+  --env-file <path>   Read settings from this .env file first
+  --help, --version
 
 Settings come from environment variables or a .env file; see .env.example.`;
 
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(name);
-const envFileIdx = argv.indexOf('--env-file');
-const envFile = envFileIdx >= 0 ? argv[envFileIdx + 1] : null;
-const command = argv.find((a, i) => !a.startsWith('-') && argv[i - 1] !== '--env-file') ?? 'serve';
+const valueOf = (name) => {
+  const i = argv.indexOf(name);
+  return i >= 0 ? argv[i + 1] : null;
+};
+const envFile = valueOf('--env-file');
+const command = argv.find((a, i) => !a.startsWith('-') && !['--env-file', '--dir'].includes(argv[i - 1])) ?? 'serve';
 
 if (flag('--help') || flag('-h') || command === 'help') {
   console.log(HELP);
@@ -73,8 +85,9 @@ switch (command) {
     } catch (err) {
       fail(err.message);
     }
-    console.log(`Opening ${login.url}\nSign in with the Adobe account that owns your Lightroom library. Waiting (15 minutes max)...`);
-    openBrowser(login.url);
+    const noBrowser = flag('--no-browser');
+    console.log(`${noBrowser ? 'Open' : 'Opening'} ${login.url}\nSign in with the Adobe account that owns your Lightroom library. Waiting (15 minutes max)...`);
+    if (!noBrowser) openBrowser(login.url);
     try {
       await login.done;
       console.log(`Signed in. Tokens saved to ${cfg.tokenFile}`);
@@ -127,6 +140,31 @@ switch (command) {
     } catch (err) {
       fail(err.message);
     }
+    break;
+  }
+
+  case 'init': {
+    const target = join(cfg.home, '.env');
+    if (existsSync(target)) {
+      console.log(`${target} already exists. Edit it to change your Adobe keys.`);
+      break;
+    }
+    mkdirSync(cfg.home, { recursive: true, mode: 0o700 });
+    cpSync(join(PACKAGE_ROOT, '.env.example'), target);
+    try {
+      chmodSync(target, 0o600);
+    } catch {
+      /* not supported on this file system */
+    }
+    console.log(`Created ${target}\nOpen it and fill in ADOBE_CLIENT_ID and ADOBE_CLIENT_SECRET, then run: lightroom-mcp login`);
+    break;
+  }
+
+  case 'install-skill': {
+    const dest = resolve(valueOf('--dir') ?? join(homedir(), '.claude', 'skills'), 'lightroom-search');
+    mkdirSync(dest, { recursive: true });
+    cpSync(join(PACKAGE_ROOT, 'skills', 'lightroom-search'), dest, { recursive: true });
+    console.log(`Installed the lightroom-search skill to ${dest}`);
     break;
   }
 

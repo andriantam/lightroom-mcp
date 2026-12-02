@@ -1,6 +1,6 @@
 {
   "name": "lightroom-mcp",
-  "version": "0.1.0",
+  "version": "27.1.0",
   "description": "MCP server that lets Claude search, preview and organise your Adobe Lightroom cloud library. Runs locally with your own Adobe API keys.",
   "type": "module",
   "bin": {
@@ -18,7 +18,8 @@
     "skills/",
     ".env.example",
     "manifest.json",
-    "PRIVACY.md"
+    "PRIVACY.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "start": "node bin/lightroom-mcp.mjs",
@@ -27,6 +28,8 @@
     "test": "node --test test/*.test.mjs",
     "manifest": "node scripts/sync-manifest.mjs",
     "pack:mcpb": "node scripts/sync-manifest.mjs && mcpb validate manifest.json && mcpb pack . lightroom-mcp.mcpb",
+    "release": "node scripts/release.mjs",
+    "version": "node scripts/sync-manifest.mjs && git add manifest.json",
     "prepublishOnly": "npm test"
   },
   "engines": {
