@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.git/
+.github/
+test/
+scripts/
+node_modules/
+*.mcpb
+*.tgz
+*.db*
+tokens.json
+.DS_Store

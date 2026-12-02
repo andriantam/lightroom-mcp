@@ -1,0 +1,57 @@
+{
+  "name": "lightroom-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets Claude search, preview and organise your Adobe Lightroom cloud library. Runs locally with your own Adobe API keys.",
+  "type": "module",
+  "bin": {
+    "lightroom-mcp": "bin/lightroom-mcp.mjs"
+  },
+  "main": "src/server.mjs",
+  "exports": {
+    ".": "./src/server.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "migrations/",
+    "skills/",
+    ".env.example",
+    "manifest.json",
+    "PRIVACY.md"
+  ],
+  "scripts": {
+    "start": "node bin/lightroom-mcp.mjs",
+    "login": "node bin/lightroom-mcp.mjs login",
+    "status": "node bin/lightroom-mcp.mjs status",
+    "test": "node --test test/*.test.mjs",
+    "manifest": "node scripts/sync-manifest.mjs",
+    "pack:mcpb": "node scripts/sync-manifest.mjs && mcpb validate manifest.json && mcpb pack . lightroom-mcp.mcpb",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "lightroom",
+    "adobe",
+    "photography",
+    "mcpb"
+  ],
+  "author": "andriantam",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andriantam/lightroom-mcp.git"
+  },
+  "homepage": "https://github.com/andriantam/lightroom-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/andriantam/lightroom-mcp/issues"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2"
+  }
+}

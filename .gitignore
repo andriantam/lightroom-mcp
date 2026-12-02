@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.mcpb
+*.tgz
+*.db
+*.db-shm
+*.db-wal
+tokens.json
+.DS_Store
+*.log

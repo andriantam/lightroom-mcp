@@ -1,0 +1,158 @@
+{
+  "manifest_version": "0.3",
+  "name": "lightroom-mcp",
+  "display_name": "Adobe Lightroom",
+  "version": "0.1.0",
+  "description": "Search, preview and organise your Adobe Lightroom cloud library from Claude.",
+  "long_description": "Search your Lightroom library by lens, camera, date, place and exposure settings, look at previews, see library statistics, and create albums. Runs on your computer with your own Adobe Developer Console keys. A metadata index is kept locally; photos are never stored. Anything created goes inside a top-level \"Automation\" folder, and nothing is ever deleted or edited.",
+  "author": {
+    "name": "andriantam"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andriantam/lightroom-mcp.git"
+  },
+  "homepage": "https://github.com/andriantam/lightroom-mcp#readme",
+  "support": "https://github.com/andriantam/lightroom-mcp/issues",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "lightroom",
+    "adobe",
+    "photography"
+  ],
+  "privacy_policies": [
+    "https://github.com/andriantam/lightroom-mcp/blob/main/PRIVACY.md"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "bin/lightroom-mcp.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/lightroom-mcp.mjs"
+      ],
+      "env": {
+        "ADOBE_CLIENT_ID": "${user_config.adobe_client_id}",
+        "ADOBE_CLIENT_SECRET": "${user_config.adobe_client_secret}",
+        "ADOBE_REDIRECT_URI": "${user_config.redirect_uri}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "lightroom_connect",
+      "description": "Sign in to Adobe Lightroom, or check the sign-in."
+    },
+    {
+      "name": "lightroom_search_assets",
+      "description": "PREFERRED way to find images."
+    },
+    {
+      "name": "lightroom_cross_check",
+      "description": "Compare the index with Adobe right now."
+    },
+    {
+      "name": "lightroom_index_summary",
+      "description": "Counts images in the synced index grouped by lens, camera, year, country or city."
+    },
+    {
+      "name": "lightroom_standard_names",
+      "description": "The standardised list of lens, camera, country or city names found in the library, each with the spellings it is stored under, its image count and a status (auto, flagged = needs a look, confirmed)."
+    },
+    {
+      "name": "lightroom_add_alias",
+      "description": "Teach the standardised list an extra name for an existing canonical value, e.g."
+    },
+    {
+      "name": "lightroom_preview",
+      "description": "Look at images."
+    },
+    {
+      "name": "lightroom_create_album",
+      "description": "HOUSE RULE: everything is created inside the top-level \"Automation\" folder (found or created automatically), never loose in the user's workspace."
+    },
+    {
+      "name": "lightroom_create_folder",
+      "description": "HOUSE RULE: created inside the top-level \"Automation\" folder (found or created automatically), one sub-folder per project."
+    },
+    {
+      "name": "lightroom_add_to_album",
+      "description": "Add images to an existing album anywhere in the library, the album the user names (app-made or API-made)."
+    },
+    {
+      "name": "lightroom_sync",
+      "description": "Advance the library index now."
+    },
+    {
+      "name": "lightroom_index_status",
+      "description": "Shows how many images are indexed, whether the first sync has finished, and when the index last checked Adobe."
+    },
+    {
+      "name": "lightroom_health",
+      "description": "Check that Adobe accepts this connection and the Lightroom API is reachable."
+    },
+    {
+      "name": "lightroom_list_catalogs",
+      "description": "List the Lightroom catalogs this account can access."
+    },
+    {
+      "name": "lightroom_list_albums",
+      "description": "Every album and folder in the catalog, all pages, both app-made (collection, collection_set) and API-made (project, project_set) families."
+    },
+    {
+      "name": "lightroom_list_album_assets",
+      "description": "Read-only."
+    },
+    {
+      "name": "lightroom_library_structure",
+      "description": "The complete folder and album structure of the account."
+    },
+    {
+      "name": "lightroom_list_assets",
+      "description": "List one page of assets (images by default)."
+    },
+    {
+      "name": "lightroom_list_all_assets",
+      "description": "Read up to `max` raw asset records across pages."
+    },
+    {
+      "name": "lightroom_get_asset",
+      "description": "Get full metadata for one asset."
+    }
+  ],
+  "user_config": {
+    "adobe_client_id": {
+      "type": "string",
+      "title": "Adobe Client ID (API key)",
+      "description": "From your project in Adobe Developer Console (OAuth Web App credential with the Lightroom Services API).",
+      "required": true
+    },
+    "adobe_client_secret": {
+      "type": "string",
+      "title": "Adobe Client Secret",
+      "description": "From the same credential. Stored in your system keychain by Claude Desktop.",
+      "sensitive": true,
+      "required": false
+    },
+    "redirect_uri": {
+      "type": "string",
+      "title": "Redirect URI",
+      "description": "Must match a redirect URI registered on the credential. The sign-in page listens on its port.",
+      "default": "http://localhost:8787/callback",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22.13.0"
+    }
+  }
+}
