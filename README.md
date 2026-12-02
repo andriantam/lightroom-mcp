@@ -1,5 +1,23 @@
 # lightroom-mcp
 
+[![build & tests](https://img.shields.io/github/actions/workflow/status/andriantam/lightroom-mcp/test.yml?branch=main&label=build%20%26%20tests&logo=githubactions&logoColor=white)](https://github.com/andriantam/lightroom-mcp/actions/workflows/test.yml)
+[![GitHub stars](https://img.shields.io/github/stars/andriantam/lightroom-mcp?style=social)](https://github.com/andriantam/lightroom-mcp/stargazers)
+[![license MIT](https://img.shields.io/github/license/andriantam/lightroom-mcp?label=license)](LICENSE)
+[![node >=22.13](https://img.shields.io/badge/node-%E2%89%A522.13-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![last commit](https://img.shields.io/github/last-commit/andriantam/lightroom-mcp?label=last%20commit)](https://github.com/andriantam/lightroom-mcp/commits/main)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](https://github.com/andriantam/lightroom-mcp/pulls)
+
+[![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://nodejs.org/api/sqlite.html)
+[![npm](https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/package/lightroom-mcp)
+[![OAuth 2.0](https://img.shields.io/badge/OAuth_2.0-EB5424?style=for-the-badge&logoColor=white)](https://developer.adobe.com/developer-console/docs/guides/authentication/UserAuthentication/)
+
+[![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai)
+[![MCP](https://img.shields.io/badge/MCP-1A1A1A?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)](https://modelcontextprotocol.io)
+[![Claude Desktop extension (.mcpb)](https://img.shields.io/badge/Claude_Desktop-.mcpb-6B4FBB?style=for-the-badge)](https://github.com/modelcontextprotocol/mcpb)
+[![Adobe Lightroom](https://img.shields.io/badge/Adobe_Lightroom-31A8FF?style=for-the-badge)](https://developer.adobe.com/lightroom/lightroom-api-docs/)
+
 An [MCP](https://modelcontextprotocol.io) server that lets Claude (and other MCP clients) search, preview and organise your **Adobe Lightroom cloud library**. It runs on your own computer, with your own Adobe API keys.
 
 - **Search** by lens, camera, date, place, ISO, focal length or aperture. Loose names work: "Canon 45mm f1.2" finds `RF45mm F1.2 STM`.
@@ -173,3 +191,7 @@ To publish, run `npm publish`, then attach `lightroom-mcp.mcpb` to a GitHub rele
 ## License
 
 [MIT](LICENSE)
+
+---
+
+Made by [andriantam](https://andriantam.com)

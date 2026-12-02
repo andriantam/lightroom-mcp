@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { loadConfig, loadEnvFiles, parseEnv } from '../src/config.mjs';
 import { manifest } from '../scripts/sync-manifest.mjs';
 import { TOOLS } from '../src/tools.mjs';
@@ -33,8 +33,8 @@ test('config defaults: localhost redirect on 8787, data under LIGHTROOM_MCP_HOME
   assert.equal(cfg.clientSecret, null);
   assert.equal(cfg.redirectUri, 'http://localhost:8787/callback');
   assert.equal(cfg.loginPort, 8787);
-  assert.equal(cfg.tokenFile, join('/tmp/lrmcp-x', 'tokens.json'));
-  assert.equal(cfg.dbFile, join('/tmp/lrmcp-x', 'library.db'));
+  assert.equal(cfg.tokenFile, join(resolve('/tmp/lrmcp-x'), 'tokens.json'));
+  assert.equal(cfg.dbFile, join(resolve('/tmp/lrmcp-x'), 'library.db'));
   assert.throws(() => loadConfig({ ADOBE_REDIRECT_URI: 'nope' }), /not a valid URL/);
 });
 
