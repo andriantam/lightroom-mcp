@@ -6,6 +6,7 @@ import { crossCheck } from './cross-check.mjs';
 import { MAX_IMAGES, previewContent, SIZES } from './preview.mjs';
 import { addAlias, indexStatus, listStandardNames, searchAssets, summarizeIndex, syncOwner } from './index-db.mjs';
 import { readTokens, startLogin } from './auth.mjs';
+import { applyEdit, editStatus } from './edits.mjs';
 
 const catalogProp = {
   catalog_id: { type: 'string', description: 'Lightroom catalog id. Use lightroom_list_catalogs to find it.' },
@@ -348,6 +349,50 @@ export const TOOLS = [
       required: ['catalog_id', 'asset_id'],
     },
     run: ({ args, client }) => client.getAsset(need(args), args.asset_id),
+  },
+  {
+    name: 'lightroom_apply_edit',
+    description:
+      'Apply edits to an image by URL: Auto Tone, presets (by URL, up to 10) and Lightroom-style sliders (exposure, contrast, highlights, shadows, whites, blacks, saturation, vibrance, clarity, dehaze, texture, vignette, sharpening, noise reduction). ' +
+      'Adobe runs the edit as a job: this returns a job_id and status_url. Call lightroom_edit_status to check it. ' +
+      'The source must be an https URL that Adobe can read, and the result is written to Adobe-hosted storage that expires. ' +
+      'It tries Photoshop API v2 first and falls back to the legacy Lightroom endpoint only if v2 reports the route missing (the legacy route also needs output_url).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        source_url: { type: 'string', description: 'https URL of the image to edit.' },
+        output_media_type: { type: 'string', enum: ['image/jpeg', 'image/png'], description: 'Result format. Default image/jpeg.' },
+        auto_tone: { type: 'boolean', description: 'Apply Adobe Auto Tone.' },
+        presets: {
+          type: 'array',
+          maxItems: 10,
+          items: { type: 'string' },
+          description: 'https URLs of .xmp preset files to apply, in order.',
+        },
+        adjustments: {
+          type: 'object',
+          description:
+            'Slider values, e.g. {"exposure": 0.3, "vibrance": 10}. exposure is -5..5; the rest are -100..100, except sharpenRadius (0.5..3), sharpenDetail, sharpenEdgeMasking, noiseLuminance and noiseColor (0..100).',
+          additionalProperties: { type: 'number' },
+        },
+        output_url: {
+          type: 'string',
+          description: 'Optional https URL where the result can be uploaded. Needed only for the legacy fallback.',
+        },
+      },
+      required: ['source_url'],
+    },
+    run: ({ args, client }) => applyEdit(args, { getAuth: client.getAuth, fetchImpl: (url, init) => fetch(url, init) }),
+  },
+  {
+    name: 'lightroom_edit_status',
+    description: 'Check an edit job. Pass the status_url returned by lightroom_apply_edit.',
+    inputSchema: {
+      type: 'object',
+      properties: { status_url: { type: 'string', description: 'The status_url from lightroom_apply_edit.' } },
+      required: ['status_url'],
+    },
+    run: ({ args, client }) => editStatus(args.status_url, { getAuth: client.getAuth, fetchImpl: (url, init) => fetch(url, init) }),
   },
 ];
 

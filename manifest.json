@@ -4,7 +4,7 @@
   "display_name": "Adobe Lightroom",
   "version": "27.1.0",
   "description": "Search, preview and organise your Adobe Lightroom cloud library from Claude.",
-  "long_description": "Search your Lightroom library by lens, camera, date, place and exposure settings, look at previews, see library statistics, and create albums. Runs on your computer with your own Adobe Developer Console keys. A metadata index is kept locally; photos are never stored. Anything created goes inside a top-level \"Automation\" folder, and nothing is ever deleted or edited.",
+  "long_description": "Search your Lightroom library by lens, camera, date, place and exposure settings, look at previews, see library statistics, and create albums. Runs on your computer with your own Adobe Developer Console keys. A metadata index is kept locally; photos are never stored. Anything created goes inside a top-level \"Automation\" folder, and nothing is ever deleted. Optional edits run as Adobe Firefly jobs on an image URL you supply; the result is not written back to your library.",
   "author": {
     "name": "andriantam"
   },
@@ -121,6 +121,14 @@
     {
       "name": "lightroom_get_asset",
       "description": "Get full metadata for one asset."
+    },
+    {
+      "name": "lightroom_apply_edit",
+      "description": "Apply edits to an image by URL: Auto Tone, presets (by URL, up to 10) and Lightroom-style sliders (exposure, contrast, highlights, shadows, whites, blacks, saturation, vibrance, clarity, dehaze, texture, vignette, sharpening, noise reduction)."
+    },
+    {
+      "name": "lightroom_edit_status",
+      "description": "Check an edit job."
     }
   ],
   "user_config": {

@@ -12,7 +12,7 @@ Everything lives in the data folder: `~/.config/lightroom-mcp`, or `%APPDATA%\li
   - camera, lens, focal length, aperture, shutter speed and ISO;
   - image size, and city and country.
 
-  It also holds the standardised lens, camera and place names, any aliases you teach it, and sync progress. It does **not** hold photos, previews, edit settings or GPS coordinates.
+  It also holds the standardised lens, camera and place names, any aliases you teach it, and sync progress. It does **not** hold photos, previews, edit settings or GPS coordinates. When you ask for an edit, the image URL and the settings you choose are sent to Adobe's Firefly service, which runs the job; this server does not keep them.
 - **Your Adobe Client ID and Secret** stay wherever you put them: your `.env` file, or Claude Desktop's extension settings (the secret goes in your system keychain).
 
 ## Who it talks to

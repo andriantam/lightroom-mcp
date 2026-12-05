@@ -15,7 +15,7 @@ const SERVER_INFO = { name: 'lightroom-mcp', title: 'Adobe Lightroom', version: 
 
 const INSTRUCTIONS = `Adobe Lightroom tools. If a tool says you are not signed in, call lightroom_connect and give the user the link it returns.
 To find images, prefer lightroom_search_assets (fast, searchable by lens, camera, date, place). Check lightroom_index_status first: until the first sync is complete, results are partial; say so, and offer to keep calling lightroom_sync.
-Albums and folders you create always go inside the top-level "Automation" folder. Never claim to delete or edit photos: these tools cannot.`;
+Albums and folders you create always go inside the top-level "Automation" folder. Photos are never deleted. lightroom_apply_edit runs an edit as an Adobe job on an image URL you supply; the result is not written back to the Lightroom library.`;
 
 // Everything a tool call needs. The client and the database are created once and reused.
 export function createContext(cfg) {

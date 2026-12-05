@@ -14,7 +14,7 @@ export const manifest = {
   version: pkg.version,
   description: 'Search, preview and organise your Adobe Lightroom cloud library from Claude.',
   long_description:
-    'Search your Lightroom library by lens, camera, date, place and exposure settings, look at previews, see library statistics, and create albums. Runs on your computer with your own Adobe Developer Console keys. A metadata index is kept locally; photos are never stored. Anything created goes inside a top-level "Automation" folder, and nothing is ever deleted or edited.',
+    'Search your Lightroom library by lens, camera, date, place and exposure settings, look at previews, see library statistics, and create albums. Runs on your computer with your own Adobe Developer Console keys. A metadata index is kept locally; photos are never stored. Anything created goes inside a top-level "Automation" folder, and nothing is ever deleted. Optional edits run as Adobe Firefly jobs on an image URL you supply; the result is not written back to your library.',
   author: { name: pkg.author },
   repository: pkg.repository,
   homepage: pkg.homepage,

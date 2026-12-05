@@ -24,7 +24,7 @@ An [MCP](https://modelcontextprotocol.io) server that lets Claude (and other MCP
 - **Search** by lens, camera, date, place, ISO, focal length or aperture. Loose names work: "Canon 45mm f1.2" finds `RF45mm F1.2 STM`.
 - **Look** at photos: up to 4 previews per call, shown directly to Claude.
 - **Library statistics**: camera, lens, country and city breakdowns.
-- **Organise**: create albums and folders, and add photos to albums. Anything it creates goes inside a top-level **Automation** folder. It never deletes or edits photos.
+- **Organise**: create albums and folders, and add photos to albums. Anything it creates goes inside a top-level **Automation** folder. It never deletes photos. It can run edits on an image URL through Adobe's Firefly service, but does not write them back to your Lightroom library.
 
 Search uses a metadata index kept locally in SQLite. Photos themselves are never stored. See [PRIVACY.md](PRIVACY.md).
 
